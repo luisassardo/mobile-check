@@ -6,4 +6,4 @@ Scans the user's own phone over USB: Android via adb (checks ported from
 the SecurityScan family as a vendored copy per CONVENTIONS.md (no shared
 library until the tools reach v1.0).
 """
-__version__ = "0.1.0"
+__version__ = "0.1.1"
