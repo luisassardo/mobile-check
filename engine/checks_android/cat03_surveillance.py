@@ -181,15 +181,18 @@ def _check_default_sms(serial: str) -> Finding:
         description_es="La app de SMS predeterminada recibe cada mensaje de texto, incluidos los códigos de acceso de un solo uso. Un manejador de SMS malicioso puede interceptarlos y reenviarlos.",
         category_es=CATEGORY_ES,
     )
+    # adb returns the literal string "null" when the setting is unset, which is
+    # the normal state on many phones — show it as the system default, not "null".
+    shown = sms if (sms and sms != "null") else "system default"
     if not sms or sms == "null" or sms in STANDARD_SMS_APPS:
         return Finding(
-            title=f"Default SMS app looks standard ({sms or 'system default'})",
+            title=f"Default SMS app looks standard ({shown})",
             severity=Severity.MEDIUM, status=Status.PASS,
             evidence=f"sms_default_application={sms or '(unset)'}",
             remediation="No action.",
-            title_de=f"Standard-SMS-App sieht normal aus ({sms or 'Systemstandard'})",
+            title_de=f"Standard-SMS-App sieht normal aus ({shown if shown != 'system default' else 'Systemstandard'})",
             remediation_de="Keine Aktion nötig.",
-            title_es=f"La app de SMS predeterminada parece estándar ({sms or 'predeterminada del sistema'})",
+            title_es=f"La app de SMS predeterminada parece estándar ({shown if shown != 'system default' else 'predeterminada del sistema'})",
             remediation_es="Sin acción necesaria.",
             **base,
         )
