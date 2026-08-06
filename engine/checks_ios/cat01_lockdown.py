@@ -40,15 +40,15 @@ IOS_SUPPORTED_MAJORS = {26, 18}
 
 # iPhone product types at or near hardware EOL for our threat model.
 EOL_PRODUCT_TYPES = {
-    "iPhone10,1": "iPhone 8 (2017) — capped at iOS 16",
-    "iPhone10,4": "iPhone 8 (2017) — capped at iOS 16",
-    "iPhone10,2": "iPhone 8 Plus (2017) — capped at iOS 16",
-    "iPhone10,5": "iPhone 8 Plus (2017) — capped at iOS 16",
-    "iPhone8,4":  "iPhone SE 1st gen (2016) — capped at iOS 15",
-    "iPhone9,1":  "iPhone 7 (2016) — capped at iOS 15",
-    "iPhone9,2":  "iPhone 7 Plus (2016) — capped at iOS 15",
-    "iPhone9,3":  "iPhone 7 (2016) — capped at iOS 15",
-    "iPhone9,4":  "iPhone 7 Plus (2016) — capped at iOS 15",
+    "iPhone10,1": "iPhone 8 (2017), capped at iOS 16",
+    "iPhone10,4": "iPhone 8 (2017), capped at iOS 16",
+    "iPhone10,2": "iPhone 8 Plus (2017), capped at iOS 16",
+    "iPhone10,5": "iPhone 8 Plus (2017), capped at iOS 16",
+    "iPhone8,4":  "iPhone SE 1st gen (2016), capped at iOS 15",
+    "iPhone9,1":  "iPhone 7 (2016), capped at iOS 15",
+    "iPhone9,2":  "iPhone 7 Plus (2016), capped at iOS 15",
+    "iPhone9,3":  "iPhone 7 (2016), capped at iOS 15",
+    "iPhone9,4":  "iPhone 7 Plus (2016), capped at iOS 15",
 }
 
 
@@ -154,18 +154,18 @@ def _check_hardware_eol(phone: IPhoneInfo) -> Finding:
             evidence=f"ProductType: {pt}\nProductVersion: {phone.product_version}\n-> {desc}",
             standards=("Apple Platform Security",),
             vector_ids=("O-01", "H-01", "M-02"),
-            remediation="Plan replacement to a current iPhone model that runs the latest iOS major and supports Lockdown Mode (iPhone XS / 2018 or later — iPhone SE 2nd gen and newer all qualify).",
-            interim_mitigation="If immediate replacement is not viable: (1) install the highest iOS this hardware supports and stay current on point releases, (2) sign out of iCloud Photos / iCloud Drive on this device, (3) move sensitive comms to a different device, (4) treat this iPhone as 'lower-trust' — no banking, no work email, no source contacts, (5) keep it powered off when not in active use.",
+            remediation="Plan replacement to a current iPhone model that runs the latest iOS major and supports Lockdown Mode (iPhone XS / 2018 or later: iPhone SE 2nd gen and newer all qualify).",
+            interim_mitigation="If immediate replacement is not viable: (1) install the highest iOS this hardware supports and stay current on point releases, (2) sign out of iCloud Photos / iCloud Drive on this device, (3) move sensitive comms to a different device, (4) treat this iPhone as 'lower-trust': no banking, no work email, no source contacts, (5) keep it powered off when not in active use.",
             references=("https://support.apple.com/en-us/HT201222",),
             title_de=f"Hardware nahe oder über Lebensende-Status: {desc}",
             description_de="Dieses iPhone-Modell kann die aktuelle iOS-Hauptversion nicht mehr erhalten. Apples Mainstream-Sicherheitsupdates stehen für diese Hardware nicht zur Verfügung. Für ein Hochrisiko-Profil (Journalist:innen, Verteidiger:innen, Quellen) ist die richtige Antwort ein Austausch.",
-            remediation_de="Austausch planen zu einem aktuellen iPhone-Modell, das die neueste iOS-Hauptversion läuft und Lockdown Mode unterstützt (iPhone XS / 2018 oder neuer — iPhone SE 2. Gen und neuere kommen alle in Frage).",
-            interim_mitigation_de="Wenn sofortiger Austausch nicht möglich ist: (1) die höchste unterstützte iOS-Version installieren und Point-Releases aktuell halten, (2) iCloud-Fotos / iCloud-Drive auf diesem Gerät abmelden, (3) sensible Kommunikation auf ein anderes Gerät verlagern, (4) dieses iPhone als 'geringeres Vertrauen' behandeln — kein Online-Banking, keine Arbeits-E-Mail, keine Quellen-Kontakte, (5) bei Nichtnutzung ausgeschaltet halten.",
+            remediation_de="Austausch planen zu einem aktuellen iPhone-Modell, das die neueste iOS-Hauptversion läuft und Lockdown Mode unterstützt (iPhone XS / 2018 oder neuer: iPhone SE 2. Gen und neuere kommen alle in Frage).",
+            interim_mitigation_de="Wenn sofortiger Austausch nicht möglich ist: (1) die höchste unterstützte iOS-Version installieren und Point-Releases aktuell halten, (2) iCloud-Fotos / iCloud-Drive auf diesem Gerät abmelden, (3) sensible Kommunikation auf ein anderes Gerät verlagern, (4) dieses iPhone als 'geringeres Vertrauen' behandeln: kein Online-Banking, keine Arbeits-E-Mail, keine Quellen-Kontakte, (5) bei Nichtnutzung ausgeschaltet halten.",
             category_de=CATEGORY_DE,
             title_es=f"Hardware cerca o más allá del fin de su vida útil: {desc}",
             description_es="Este modelo de iPhone ya no puede recibir la versión actual de iOS. Las actualizaciones de seguridad principales de Apple no están disponibles para este hardware. Para un perfil de alto riesgo (periodistas, defensores, fuentes), la respuesta correcta es el reemplazo.",
-            remediation_es="Planifica el reemplazo por un iPhone actual que ejecute la última versión principal de iOS y admita el Modo de Aislamiento (iPhone XS / 2018 o posterior — el iPhone SE 2.ª gen y posteriores califican).",
-            interim_mitigation_es="Si el reemplazo inmediato no es viable: (1) instala el iOS más alto que admita este hardware y mantén las versiones menores al día, (2) cierra sesión de Fotos de iCloud / iCloud Drive en este dispositivo, (3) mueve las comunicaciones sensibles a otro dispositivo, (4) trata este iPhone como de 'menor confianza' — sin banca, sin correo de trabajo, sin contactos de fuentes, (5) mantenlo apagado cuando no lo uses.",
+            remediation_es="Planifica el reemplazo por un iPhone actual que ejecute la última versión principal de iOS y admita el Modo de Aislamiento (iPhone XS / 2018 o posterior: el iPhone SE 2.ª gen y posteriores califican).",
+            interim_mitigation_es="Si el reemplazo inmediato no es viable: (1) instala el iOS más alto que admita este hardware y mantén las versiones menores al día, (2) cierra sesión de Fotos de iCloud / iCloud Drive en este dispositivo, (3) mueve las comunicaciones sensibles a otro dispositivo, (4) trata este iPhone como de 'menor confianza': sin banca, sin correo de trabajo, sin contactos de fuentes, (5) mantenlo apagado cuando no lo uses.",
             category_es=CATEGORY_ES,
         )
 
@@ -213,14 +213,14 @@ def _check_configuration_profiles() -> Finding:
             evidence=(r.stderr or r.stdout or r.exception)[:400],
             standards=("Apple Platform Security",),
             vector_ids=("N-05", "C-02", "M-02"),
-            remediation="On the iPhone: Settings > General > VPN & Device Management — review every entry manually.",
+            remediation="On the iPhone: Settings > General > VPN & Device Management: review every entry manually.",
             title_de="Konfigurationsprofile konnten nicht aufgelistet werden",
             description_de="Konfigurationsprofile können stillschweigend Root-CAs installieren, VPN erzwingen, das Gerät in MDM einschreiben oder Funktionen einschränken. Ihre Anwesenheit auf einem privaten iPhone ist verdächtig, es sei denn du hast jedes wissentlich installiert.",
-            remediation_de="Auf dem iPhone: Einstellungen > Allgemein > VPN & Geräteverwaltung — jeden Eintrag manuell prüfen.",
+            remediation_de="Auf dem iPhone: Einstellungen > Allgemein > VPN & Geräteverwaltung: jeden Eintrag manuell prüfen.",
             category_de=CATEGORY_DE,
             title_es="No se pudieron listar los perfiles de configuración",
             description_es="Los perfiles de configuración pueden instalar CA raíz en silencio, forzar VPN, inscribir el dispositivo en MDM o restringir funciones. Su presencia en un iPhone personal es sospechosa salvo que hayas instalado cada uno a sabiendas.",
-            remediation_es="En el iPhone: Ajustes > General > VPN y gestión de dispositivos — revisa cada entrada manualmente.",
+            remediation_es="En el iPhone: Ajustes > General > VPN y gestión de dispositivos: revisa cada entrada manualmente.",
             category_es=CATEGORY_ES,
         )
 
@@ -252,8 +252,8 @@ def _check_configuration_profiles() -> Finding:
 
     return Finding(
         id="IOS-CAT01-003",
-        title=f"{len(profiles)} configuration profile(s) installed — review each",
-        description="Configuration Profiles grant powerful trust to whoever issued them. Each entry must be intentional and from a known issuer (employer MDM, university wifi, Apple Beta). Anything else needs investigation — this is the #1 vector for 'legal spyware'.",
+        title=f"{len(profiles)} configuration profile(s) installed · review each",
+        description="Configuration Profiles grant powerful trust to whoever issued them. Each entry must be intentional and from a known issuer (employer MDM, university wifi, Apple Beta). Anything else needs investigation: this is the #1 vector for 'legal spyware'.",
         category=CATEGORY,
         severity=Severity.CRITICAL,
         status=Status.WARN,
@@ -263,13 +263,13 @@ def _check_configuration_profiles() -> Finding:
         vector_ids=("N-05", "C-02", "M-02"),
         remediation="On iPhone: Settings > General > VPN & Device Management > tap each profile > review what it does > if you did not knowingly install it, tap 'Remove Profile'. Legitimate examples: employer MDM (Jamf, Intune, etc.), university wifi, Apple Beta Software Program. ANY other issuer needs investigation.",
         interim_mitigation="If unsure but cannot remove now: screenshot the profile list and consult someone you trust before next sensitive use of the device.",
-        title_de=f"{len(profiles)} Konfigurationsprofil(e) installiert — jedes prüfen",
-        description_de="Konfigurationsprofile gewähren dem Aussteller weitreichendes Vertrauen. Jeder Eintrag muss bewusst sein und von einem bekannten Aussteller stammen (Arbeitgeber-MDM, Uni-WLAN, Apple Beta). Alles andere braucht eine Untersuchung — das ist der #1-Vektor für 'legale Spyware'.",
+        title_de=f"{len(profiles)} Konfigurationsprofil(e) installiert · jedes prüfen",
+        description_de="Konfigurationsprofile gewähren dem Aussteller weitreichendes Vertrauen. Jeder Eintrag muss bewusst sein und von einem bekannten Aussteller stammen (Arbeitgeber-MDM, Uni-WLAN, Apple Beta). Alles andere braucht eine Untersuchung: das ist der #1-Vektor für 'legale Spyware'.",
         remediation_de="Auf dem iPhone: Einstellungen > Allgemein > VPN & Geräteverwaltung > jedes Profil antippen > prüfen, was es tut > wenn du es nicht wissentlich installiert hast, 'Profil entfernen' antippen. Legitime Beispiele: Arbeitgeber-MDM (Jamf, Intune usw.), Uni-WLAN, Apple Beta Software Program. JEDER andere Aussteller braucht eine Untersuchung.",
         interim_mitigation_de="Wenn unsicher, aber gerade nicht entfernbar: Screenshot der Profilliste machen und eine vertrauenswürdige Person konsultieren, bevor du das Gerät erneut für sensible Aufgaben nutzt.",
         category_de=CATEGORY_DE,
-        title_es=f"{len(profiles)} perfil(es) de configuración instalados — revisa cada uno",
-        description_es="Los perfiles de configuración otorgan una confianza enorme a quien los emitió. Cada entrada debe ser intencional y de un emisor conocido (MDM del empleador, Wi-Fi universitario, Apple Beta). Cualquier otra cosa requiere investigación — este es el vector #1 del 'spyware legal'.",
+        title_es=f"{len(profiles)} perfil(es) de configuración instalados · revisa cada uno",
+        description_es="Los perfiles de configuración otorgan una confianza enorme a quien los emitió. Cada entrada debe ser intencional y de un emisor conocido (MDM del empleador, Wi-Fi universitario, Apple Beta). Cualquier otra cosa requiere investigación: este es el vector #1 del 'spyware legal'.",
         remediation_es="En el iPhone: Ajustes > General > VPN y gestión de dispositivos > toca cada perfil > revisa qué hace > si no lo instalaste a sabiendas, toca 'Eliminar perfil'. Ejemplos legítimos: MDM del empleador (Jamf, Intune, etc.), Wi-Fi universitario, Apple Beta Software Program. CUALQUIER otro emisor requiere investigación.",
         interim_mitigation_es="Si tienes dudas pero no puedes eliminarlo ahora: toma captura de la lista de perfiles y consulta a alguien de confianza antes del próximo uso sensible del dispositivo.",
         category_es=CATEGORY_ES,
@@ -362,15 +362,15 @@ def _check_jailbreak_indicators() -> Finding:
         evidence=f"Indicators matched: {indicators}",
         standards=("Apple Platform Security",),
         vector_ids=("M-02",),
-        remediation="If jailbreak was not intentional: assume the device is compromised. Do NOT remove the jailbreak first — preserve evidence. Take photos of the screen, contact Access Now Digital Security Helpline. If intentional: be aware that jailbreak removes most of Apple's security guarantees and is incompatible with high-risk usage.",
+        remediation="If jailbreak was not intentional: assume the device is compromised. Do NOT remove the jailbreak first: preserve evidence. Take photos of the screen, contact Access Now Digital Security Helpline. If intentional: be aware that jailbreak removes most of Apple's security guarantees and is incompatible with high-risk usage.",
         references=("https://www.accessnow.org/help/",),
         title_de=f"Mögliche Jailbreak-Indikatoren: {', '.join(indicators)}",
         description_de="Eine oder mehrere bekannte Jailbreak-Komponenten wurden erkannt. Wenn die Nutzer:in das Gerät nicht absichtlich gejailbreakt hat, als kompromittiert behandeln.",
-        remediation_de="Wenn der Jailbreak nicht beabsichtigt war: Gerät als kompromittiert annehmen. Den Jailbreak NICHT zuerst entfernen — Beweise erhalten. Bildschirm fotografieren, Access Now Digital Security Helpline kontaktieren. Wenn beabsichtigt: bewusst sein, dass Jailbreak die meisten Sicherheitsgarantien Apples entfernt und mit Hochrisiko-Nutzung unvereinbar ist.",
+        remediation_de="Wenn der Jailbreak nicht beabsichtigt war: Gerät als kompromittiert annehmen. Den Jailbreak NICHT zuerst entfernen: Beweise erhalten. Bildschirm fotografieren, Access Now Digital Security Helpline kontaktieren. Wenn beabsichtigt: bewusst sein, dass Jailbreak die meisten Sicherheitsgarantien Apples entfernt und mit Hochrisiko-Nutzung unvereinbar ist.",
         category_de=CATEGORY_DE,
         title_es=f"Posibles indicadores de jailbreak: {', '.join(indicators)}",
         description_es="Se detectaron uno o más componentes conocidos de jailbreak. Si no hiciste jailbreak a este dispositivo intencionalmente, trátalo como comprometido.",
-        remediation_es="Si el jailbreak no fue intencional: asume que el dispositivo está comprometido. NO elimines el jailbreak primero — preserva la evidencia. Fotografía la pantalla y contacta la Línea de Ayuda de Seguridad Digital de Access Now. Si fue intencional: ten presente que el jailbreak elimina la mayoría de las garantías de seguridad de Apple y es incompatible con un uso de alto riesgo.",
+        remediation_es="Si el jailbreak no fue intencional: asume que el dispositivo está comprometido. NO elimines el jailbreak primero: preserva la evidencia. Fotografía la pantalla y contacta la Línea de Ayuda de Seguridad Digital de Access Now. Si fue intencional: ten presente que el jailbreak elimina la mayoría de las garantías de seguridad de Apple y es incompatible con un uso de alto riesgo.",
         category_es=CATEGORY_ES,
     )
 
@@ -384,7 +384,7 @@ def _check_pairing_records() -> Finding:
     if not pymd3:
         return _ios_deps_missing_finding("IOS-CAT01-005", "Pairing records", "F-01")
 
-    # No stable public CLI for the device-side count — surface a manual hint.
+    # No stable public CLI for the device-side count: surface a manual hint.
     return Finding(
         id="IOS-CAT01-005",
         title="Pairing records: manual review on the iPhone",
@@ -392,7 +392,7 @@ def _check_pairing_records() -> Finding:
         category=CATEGORY,
         severity=Severity.MEDIUM,
         status=Status.SKIP,
-        command="(no stable CLI for this — manual)",
+        command="(no stable CLI for this · manual)",
         evidence="To clear all trusts: Settings > General > Transfer or Reset iPhone > Reset > Reset Location & Privacy. This forces every future computer connection to re-prompt 'Trust This Computer?'.",
         standards=("Apple Platform Security",),
         vector_ids=("F-01", "F-02"),

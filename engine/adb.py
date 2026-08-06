@@ -1,8 +1,8 @@
 """adb wrapper. Resolves the bundled platform-tools binary, falls back to PATH.
 
 Resolution order:
-  1. $MC_ADB — explicit override (tests, unusual setups).
-  2. $MC_RESOURCES/adb/<os>/adb — the binary bundled in the app's Tauri
+  1. $MC_ADB: explicit override (tests, unusual setups).
+  2. $MC_RESOURCES/adb/<os>/adb: the binary bundled in the app's Tauri
      resources. The shell sets MC_RESOURCES to its resource dir in release and
      to src-tauri/resources in dev.
   3. `adb` on PATH (developer machines with platform-tools installed).

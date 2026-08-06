@@ -55,7 +55,7 @@ class Finding:
     remediation: str = ""                # What to do, primary action (English)
     interim_mitigation: str = ""         # If primary not viable, budget/EOL device (English)
     references: tuple[str, ...] = ()     # URLs (vendor advisories, blog posts, etc.)
-    cve_ids: tuple[str, ...] = ()        # CVE identifiers — rendered as links to NVD
+    cve_ids: tuple[str, ...] = ()        # CVE identifiers, rendered as links to NVD
 
     # German translations (Du form). When empty, reporters fall back to English.
     title_de: str = ""
@@ -219,7 +219,7 @@ def _detect_os_version() -> str:
 
 
 # ---------------------------------------------------------------------------
-# Command execution helpers — every check uses these, never subprocess directly.
+# Command execution helpers: every check uses these, never subprocess directly.
 # ---------------------------------------------------------------------------
 
 # Hard cap on stored evidence per finding (keep reports small, no leak of huge user data).
@@ -275,7 +275,7 @@ def safe_check(check_id: str, category: str, fn, *args, **kwargs) -> "Finding":
     """Run a single check function with full crash isolation.
 
     A check that raises any exception produces a CRASH Finding for THAT check
-    only — instead of taking down the whole category module. Includes a
+    only, instead of taking down the whole category module. Includes a
     truncated traceback in the evidence so the bug can be diagnosed without
     a debugger session.
 

@@ -5,7 +5,7 @@ Adapted from securityscan-usb/engine/ios_backup.py for self-service use:
     resolved lazily because the toolchain can be installed mid-session;
   - operator print() lines became NDJSON progress events for the app UI;
   - the backup password arrives via the MC_BACKUP_PASSWORD env var (never argv);
-  - if THIS scan enabled backup encryption, it disables it again afterwards —
+  - if THIS scan enabled backup encryption, it disables it again afterwards:
     the one disclosed exception to read-only, stated on the consent screen.
 
 `make_encrypted_backup` remains a context manager that GUARANTEES backup
@@ -93,7 +93,7 @@ def detect_iphone(timeout_per_attempt: int = 10, attempts: int = 3) -> IPhoneInf
                 data = _parse_lockdown_text(r.stdout)
             if data.get("UniqueDeviceID") or data.get("UDID"):
                 return IPhoneInfo.parse(data)
-            last_err = "lockdown info returned data but no UDID — pairing may have failed"
+            last_err = "lockdown info returned data but no UDID (pairing may have failed)"
         else:
             last_err = (r.stderr or r.stdout or r.exception or "no output")[:300]
         time.sleep(2)
@@ -155,9 +155,9 @@ def make_encrypted_backup(udid: str, backup_root: Path, password: str) -> Iterat
                 raise RuntimeError(f"could not enable backup encryption: {(r.stderr or r.stdout)[:300]}")
 
         # 2. Run the backup (15-30 min). Parse pymobiledevice3's progress output.
-        progress("backup", 10, "Backing up the iPhone — do not unplug (15-30 min)…",
-                 "Respaldando el iPhone — no lo desconectes (15-30 min)…",
-                 "iPhone-Backup läuft — nicht abstecken (15-30 Min.)…")
+        progress("backup", 10, "Backing up the iPhone, do not unplug (15-30 min)…",
+                 "Respaldando el iPhone, no lo desconectes (15-30 min)…",
+                 "iPhone-Backup läuft, nicht abstecken (15-30 Min.)…")
         proc = subprocess.Popen(
             [pymd3, "--no-color", "backup2", "backup", "--full", str(backup_root)],
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
@@ -168,9 +168,9 @@ def make_encrypted_backup(udid: str, backup_root: Path, password: str) -> Iterat
             if m:
                 # Map the backup's 0-100% into the 10-70% slice of the scan bar.
                 pct = 10 + int(int(m.group(1)) * 0.6)
-                progress("backup", pct, "Backing up the iPhone — do not unplug…",
-                         "Respaldando el iPhone — no lo desconectes…",
-                         "iPhone-Backup läuft — nicht abstecken…")
+                progress("backup", pct, "Backing up the iPhone, do not unplug…",
+                         "Respaldando el iPhone, no lo desconectes…",
+                         "iPhone-Backup läuft, nicht abstecken…")
         rc = proc.wait()
         if rc != 0:
             raise RuntimeError(f"pymobiledevice3 backup2 backup failed (exit {rc})")

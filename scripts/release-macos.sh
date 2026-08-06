@@ -2,7 +2,7 @@
 # Build the engine, then build, sign, and notarize the universal macOS app.
 # Mirrors the ApiPass release flow (same Developer ID + notarytool pattern).
 #
-# Auth: EITHER a Keychain profile (recommended — the password never touches your
+# Auth: EITHER a Keychain profile (recommended: the password never touches your
 # shell or env after the one-time store), OR inline Apple ID + app password.
 #
 # Recommended (one-time, you type the password into Apple's tool):
@@ -33,13 +33,13 @@ VERSION="$(node -p "require('./package.json').version")"
 TAG="v${VERSION}"
 DMG="src-tauri/target/universal-apple-darwin/release/bundle/dmg/MobileCheck_${VERSION}_universal.dmg"
 
-echo "==> MobileCheck v${VERSION} — universal release"
+echo "==> MobileCheck v${VERSION} · universal release"
 rustup target add x86_64-apple-darwin aarch64-apple-darwin >/dev/null 2>&1 || true
 
 export MAC_SIGN_IDENTITY="Developer ID Application: Luis Assardo (${APPLE_TEAM_ID})"
 
 # 0. Fetch the bundled adb if missing (hash-pinned, Apache-2.0). The Python
-#    runtime is NOT bundled — it is downloaded (hash-verified) at first iOS setup,
+#    runtime is NOT bundled: it is downloaded (hash-verified) at first iOS setup,
 #    because Apple's notary rejects the unsigned Mach-O inside a bundled CPython.
 [ -x "src-tauri/resources/adb/macos/adb" ] || bash scripts/fetch-platform-tools.sh
 
@@ -48,7 +48,7 @@ export MAC_SIGN_IDENTITY="Developer ID Application: Luis Assardo (${APPLE_TEAM_I
 #    hardened runtime + timestamp). build-engine.sh signs it when MAC_SIGN_IDENTITY is set.
 bash scripts/build-engine.sh
 
-# 1b. The bundled adb is also an executable inside the .app — sign it the same
+# 1b. The bundled adb is also an executable inside the .app: sign it the same
 #     way (hardened runtime + timestamp) so notarization accepts it. The python
 #     runtime tarballs are inert data (extracted to app-data at runtime, outside
 #     the .app), so they need no signing here.
@@ -72,7 +72,7 @@ for a in 1 2 3 4 5; do
   if grep -q "status: Accepted" /tmp/cc-notary.log; then ok=1; break; fi
   echo "   notary retry ${a}…"; sleep 4
 done
-[ "$ok" = 1 ] || { echo "Notarization failed — see /tmp/cc-notary.log"; exit 1; }
+[ "$ok" = 1 ] || { echo "Notarization failed: see /tmp/cc-notary.log"; exit 1; }
 xcrun stapler staple "$DMG"
 xcrun stapler validate "$DMG"
 spctl -a -t open --context context:primary-signature -vv "$DMG"

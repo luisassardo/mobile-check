@@ -51,7 +51,7 @@ done
 
 if [ ! -f "$PINS" ] && [ "${#NEW_PINS[@]}" -gt 0 ]; then
   printf '%s\n' "${NEW_PINS[@]}" > "$PINS"
-  echo "==> Recorded pins in $PINS — verify them out-of-band before committing."
+  echo "==> Recorded pins in $PINS · verify them out-of-band before committing."
 fi
 
 echo "==> Extracting adb binaries into $RES…"

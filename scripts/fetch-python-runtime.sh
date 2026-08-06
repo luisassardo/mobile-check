@@ -55,6 +55,6 @@ done
 
 if [ ! -f "$PINS" ] && [ "${#NEW_PINS[@]}" -gt 0 ]; then
   printf '%s\n' "${NEW_PINS[@]}" > "$PINS"
-  echo "==> Recorded pins in $PINS — verify out-of-band before committing."
+  echo "==> Recorded pins in $PINS · verify out-of-band before committing."
 fi
 echo "==> Done. Runtimes in $RES"

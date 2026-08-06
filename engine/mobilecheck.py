@@ -251,7 +251,7 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(
         prog="mobile-check",
-        description="MobileCheck v%s — read-only self-assessment for your own phone, over USB." % __version__,
+        description="MobileCheck v%s: read-only self-assessment for your own phone, over USB." % __version__,
     )
     parser.add_argument("--detect", action="store_true", help="Print device detection JSON and exit.")
     parser.add_argument("--toolchain", default="",

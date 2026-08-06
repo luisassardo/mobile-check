@@ -2,7 +2,7 @@
   "name": "mobile-check",
   "version": "0.1.1",
   "private": true,
-  "description": "MobileCheck — read-only self-assessment for your own phone over USB (Android + iOS), with encrypted local history. Part of C-LAB.",
+  "description": "MobileCheck: read-only self-assessment for your own phone over USB (Android + iOS), with encrypted local history. Part of C-LAB.",
   "license": "MIT",
   "scripts": {
     "tauri": "tauri",

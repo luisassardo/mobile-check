@@ -1,7 +1,7 @@
 """Generate the MobileCheck app icon source (1024x1024 PNG).
 
 On-brand: ARGUS dark tile, C-LAB cyan mark = a phone (portrait handset) with a
-check (the '*-check' family motif — computer-check uses a monitor, this uses a
+check (the '*-check' family motif: computer-check uses a monitor, this uses a
 phone). Rendered at 4x and downscaled for clean edges.
 Run: python3 scripts/make-icon.py  ->  build/icon-source.png
 Then: npx tauri icon build/icon-source.png

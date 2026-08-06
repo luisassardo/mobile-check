@@ -1,4 +1,4 @@
-// MobileCheck desktop shell (Tauri 2.x) — the mobile sibling of ComputerCheck.
+// MobileCheck desktop shell (Tauri 2.x), the mobile sibling of ComputerCheck.
 //
 // The user plugs their OWN phone into this laptop over USB; the Python engine
 // scans it read-only (adb for Android; pymobiledevice3/MVT for iOS in later

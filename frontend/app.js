@@ -217,7 +217,7 @@
   }
 
   // Show the backup-password field only for the deep iOS scan. (WKWebView does
-  // not support window.prompt — it returns null — so the password is collected
+  // not support window.prompt (it returns null), so the password is collected
   // with an in-app field, never a JS prompt.)
   const backupPwRow = $("#ios-backup-pw-row");
   function syncBackupPwRow() {

@@ -11,7 +11,7 @@ so the dashboard can dedupe by stable ID:
   ANDROID-CAT02-005  third-party app inventory                 INFO
 
 The stalkerware hint list lives in engine/data/stalkerware_packages.json
-(illustrative, NOT exhaustive — see Coalition Against Stalkerware / Echap).
+(illustrative, NOT exhaustive: see Coalition Against Stalkerware / Echap).
 """
 from __future__ import annotations
 

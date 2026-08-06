@@ -11,7 +11,7 @@ Layout (under the app's data dir, overridable via $MC_APPDATA):
   <appdata>/iocs/                   STIX2 indicator files (mvt-ios download-iocs)
 
 Network policy (CONVENTIONS: default reservado): this module performs the ONLY
-two network operations in the product — `pip install` against pypi.org with
+two network operations in the product: `pip install` against pypi.org with
 --require-hashes, and the IoC download from the MVT indicators repo. Both are
 download-only, user-initiated, consent-gated by the UI, and send nothing about
 the user or the scan. Everything else runs offline.

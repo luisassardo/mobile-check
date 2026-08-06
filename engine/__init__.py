@@ -1,4 +1,4 @@
-"""MobileCheck engine package — the mobile sibling of ComputerCheck.
+"""MobileCheck engine package, the mobile sibling of ComputerCheck.
 
 Scans the user's own phone over USB: Android via adb (checks ported from
 ../android-triage), iOS via pymobiledevice3 + MVT (vendored from

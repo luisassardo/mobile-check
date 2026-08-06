@@ -1,4 +1,4 @@
-/* MobileCheck landing — language toggle. Static, no network, no trackers. */
+/* MobileCheck landing: language toggle. Static, no network, no trackers. */
 (function () {
   'use strict';
 

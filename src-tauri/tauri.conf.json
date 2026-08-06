@@ -28,7 +28,7 @@
     "targets": "all",
     "category": "Utility",
     "shortDescription": "Self-assessment for your own phone",
-    "longDescription": "MobileCheck scans your own phone over USB from this computer — read-only, Android and iOS — shows a plain-language report, and keeps an encrypted history so you can see whether your security is improving. Nothing is sent anywhere unless you explicitly export and share it.",
+    "longDescription": "MobileCheck scans your own phone over USB from this computer (read-only, Android and iOS), shows a plain-language report, and keeps an encrypted history so you can see whether your security is improving. Nothing is sent anywhere unless you explicitly export and share it.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
