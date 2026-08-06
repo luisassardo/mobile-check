@@ -1,7 +1,7 @@
 # Security Policy
 
-MobileCheck is built for high-risk users — journalists, sources, and human-rights
-defenders — who use it to audit their own phones over USB. We take vulnerabilities
+MobileCheck is built for high-risk users (journalists, sources, and human-rights
+defenders) who use it to audit their own phones over USB. We take vulnerabilities
 seriously and welcome responsible disclosure.
 
 ## Reporting a vulnerability
@@ -12,7 +12,7 @@ Email **security@c-lab.tools** with:
 - steps to reproduce (a proof-of-concept if possible),
 - the affected version / commit and platform.
 
-Please report **privately** — do not open a public issue, pull request, or social
+Please report **privately**: do not open a public issue, pull request, or social
 post for security problems. If you need to encrypt your report, ask for our PGP key
 at the same address.
 
@@ -35,10 +35,10 @@ data without consent, or compromises the integrity of the hash-pinned toolchain 
 We keep dependency alerts visible rather than silencing them, and explain the ones we
 cannot act on.
 
-**`glib` 0.18.5 — [GHSA-wrw7-89jp-8q8g](https://github.com/advisories/GHSA-wrw7-89jp-8q8g)
+**`glib` 0.18.5 · [GHSA-wrw7-89jp-8q8g](https://github.com/advisories/GHSA-wrw7-89jp-8q8g)
 (moderate, unsoundness in `VariantStrIter`'s iterator impls).** Not present in any
 artifact we ship. `glib` enters the graph only through GTK
-(`tauri` > `muda`/`tao` > `gtk` > `atk` > `glib`), and Tauri uses GTK only on Linux —
+(`tauri` > `muda`/`tao` > `gtk` > `atk` > `glib`), and Tauri uses GTK only on Linux:
 macOS uses WebKit and Windows uses WebView2. MobileCheck publishes macOS and Windows
 builds only. Verified two ways: `cargo tree` reports no dependency on `glib` for
 `aarch64-apple-darwin`, `x86_64-apple-darwin`, or `x86_64-pc-windows-msvc`; and the

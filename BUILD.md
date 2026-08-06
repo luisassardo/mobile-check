@@ -25,7 +25,7 @@ bash scripts/release-macos.sh       # sign + notarize + DMG + GitHub release
 ```
 
 `build-engine.sh` excludes Pillow/cryptography/cffi (text-only PDFs need
-none of them) — that is what keeps the universal2 build possible. The engine
+none of them): that is what keeps the universal2 build possible. The engine
 data files (`engine/data/*.json`) ride along via `--add-data`.
 
 Signing: the engine sidecar is Developer-ID signed with hardened runtime by
@@ -35,12 +35,12 @@ Signing: the engine sidecar is Developer-ID signed with hardened runtime by
 
 ## Release (Windows)
 
-CI: `.github/workflows/release-windows.yml` — `build-engine.ps1` then
+CI: `.github/workflows/release-windows.yml`: `build-engine.ps1` then
 `tauri build`. Push a `v*` tag.
 
 ## Engine contract (shell <-> engine)
 
-- stdout: one JSON document — findings payload (`securityscan.findings/2`,
+- stdout: one JSON document: findings payload (`securityscan.findings/2`,
   `tool: "mobile-check"`) or `{"error": "..."}` with exit code 2.
 - stderr: NDJSON progress events (`engine/progress.py`), forwarded by the
   shell to the webview as `scan://progress` events. Non-JSON stderr lines are
@@ -64,7 +64,7 @@ consent, the app builds an app-managed venv and installs them
 `mvt-ios download-iocs`.
 
 The relocatable CPython that builds that venv is **downloaded at first iOS
-setup, not bundled** — Apple's notary inspects inside bundled `.tar.gz` files
+setup, not bundled**: Apple's notary inspects inside bundled `.tar.gz` files
 and rejects CPython's unsigned Mach-O (`python3.12`, the `.dylib`/`.so`), so a
 bundled runtime makes the whole .app un-notarizable. The download is
 hash-verified against `engine/data/python-runtime.json` (keep it in sync with

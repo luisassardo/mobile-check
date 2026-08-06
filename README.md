@@ -11,7 +11,7 @@ jailbreak or root.
 
 ## What it does
 
-- **Android (v0.1, working):** adb-based scan ported from `../android-triage` —
+- **Android (v0.1, working):** adb-based scan ported from `../android-triage`:
   security patch age, verified boot, root/Magisk indicators, known-stalkerware
   package matching, hidden-icon apps with spy permissions, sideloaded apps,
   accessibility services, notification listeners, device admin apps, default
@@ -26,7 +26,7 @@ jailbreak or root.
 ## What it is not
 
 - Not a forensic acquisition tool (that is `../securityscan-usb`, operator mode).
-- A clean result is NOT proof of safety — advanced zero-click implants may
+- A clean result is NOT proof of safety: advanced zero-click implants may
   leave no USB-visible trace. For court-grade evidence, capture a full
   acquisition and analyze with MVT before changing anything on the device.
 - If an abusive-partner situation is possible: removing spyware or alerting
